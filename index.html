@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Lavender Envelope</title>
+
+<style>
+body{
+    margin:0;
+    background:#e6ddff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.container{
+    text-align:center;
+}
+
+/* Envelope */
+
+.envelope{
+    position:relative;
+    width:300px;
+    height:200px;
+    margin:auto;
+}
+
+/* Back */
+
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#a18be8;
+    border-radius:12px;
+}
+
+/* Bottom fold */
+
+.front{
+    position:absolute;
+    bottom:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-top:100px solid #c2b2ff;
+}
+
+/* Top flap */
+
+.top{
+    position:absolute;
+    top:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:100px solid #6d53c7;
+    transform-origin:top;
+    transition:.6s ease;
+}
+
+/* Letter */
+
+.letter{
+    position:absolute;
+    width:85%;
+    height:220px;      /* taller paper */
+    left:7.5%;
+    top:-55%;           /* more paper visible */
+    background:#f8f6ff;
+    border-radius:8px;
+    padding:18px;
+    box-sizing:border-box;
+    transition:.6s ease;
+}
+
+
+/* OPEN STATE */
+
+.open .top{
+    transform:rotateX(-180deg);
+    opacity:0;              /* flap disappears */
+}
+
+.open .letter{
+    transform:translateY(-120px);
+}
+
+/* Text */
+
+.letter h3{
+    margin-top:0;
+    color:#6d53c7;
+}
+
+.letter p{
+    font-size:14px;
+    line-height:1.4;
+}
+
+/* Buttons */
+
+button{
+    margin:15px;
+    padding:10px 25px;
+    border:none;
+    background:#6d53c7;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="envelope" id="env">
+
+<div class="letter">
+    <h3>Happy Wedding Anniversary💜💜</h3>
+<p>
+            Amma and Daddy,<br>
+            I might not show much but I do love both of u very much...
+            Praying to god that he keeps u both in best of your health and happy always...
+            💜MISS U LOTSSS💜
+</p>
+</div>
+
+<div class="back"></div>
+<div class="front"></div>
+<div class="top"></div>
+
+</div>
+
+<br>
+
+<button onclick="openEnv()">OPEN</button>
+<button onclick="resetEnv()">RESET</button>
+
+</div>
+
+<script>
+function openEnv(){
+    document.getElementById("env").classList.add("open");
+}
+
+function resetEnv(){
+    document.getElementById("env").classList.remove("open");
+}
+</script>
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
